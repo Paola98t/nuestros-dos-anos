@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 Años Contigo | Nuestra Bitácora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #faf7f5; color: #2d2926; }
+        h1, h2, .serif { font-family: 'Cormorant Garamond', serif; }
+        .tab-active { background-color: #2d2926; color: #ffffff; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+
+    <!-- ENCABEZADO -->
+    <header class="text-center pt-12 pb-8 px-6 max-w-lg mx-auto">
+        <span class="text-xs uppercase tracking-[0.25em] text-rose-500 font-semibold">730 Días Juntos</span>
+        <h1 class="text-4xl md:text-5xl font-semibold mt-2 text-stone-900">Nuestra Bitácora: Año 2</h1>
+        <p class="text-sm text-stone-500 mt-3 leading-relaxed">
+            Abriste el cofre, pero la verdadera historia está aquí adentro. Dale play a nuestra canción y recorre estos dos años.
+        </p>
+
+        <!-- REPRODUCTOR DE SPOTIFY (Opcional: cambia el enlace embed por tu canción) -->
+        <div class="mt-6 rounded-2xl overflow-hidden shadow-sm border border-stone-200/60">
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN DE PESTAÑAS -->
+    <nav class="flex justify-center gap-2 px-4 mb-8 sticky top-4 z-20">
+        <div class="bg-white/80 backdrop-blur-md p-1.5 rounded-full shadow-md border border-stone-200/70 flex gap-1">
+            <button onclick="cambiarPestana('luz')" id="btn-luz" class="tab-active px-4 py-2 rounded-full text-xs font-medium transition-all">✨ Lo Bonito</button>
+            <button onclick="cambiarPestana('tormentas')" id="btn-tormentas" class="px-4 py-2 rounded-full text-xs font-medium text-stone-600 transition-all">⛈️ Lo Superado</button>
+            <button onclick="cambiarPestana('carta')" id="btn-carta" class="px-4 py-2 rounded-full text-xs font-medium text-stone-600 transition-all">💌 Año 3</button>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PESTAÑA 1: RECUERDOS BONITOS -->
+    <main class="max-w-lg mx-auto px-5">
+        <section id="sec-luz" class="space-y-6 fade-in">
+            <!-- TARJETA DE RECUERDO 1 (Duplica este bloque para agregar más) -->
+            <article class="bg-white rounded-3xl p-4 shadow-sm border border-stone-100">
+                <img src="foto1.jpg" alt="Recuerdo 1" class="w-full h-64 object-cover rounded-2xl bg-stone-200">
+                <div class="pt-4 px-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-rose-500">El Comienzo • Mes 1</span>
+                    <h2 class="text-2xl font-semibold mt-1">El día que todo empezó</h2>
+                    <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                        Aquí escribes la anécdota bonita. Cuenta qué sentiste ese día, qué detalle recuerdas de ella o por qué ese momento se quedó grabado en tu memoria.
+                    </p>
+                </div>
+            </article>
+
+            <!-- TARJETA DE RECUERDO 2 -->
+            <article class="bg-white rounded-3xl p-4 shadow-sm border border-stone-100">
+                <img src="foto2.jpg" alt="Recuerdo 2" class="w-full h-64 object-cover rounded-2xl bg-stone-200">
+                <div class="pt-4 px-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-rose-500">Aventura • Mes 14</span>
+                    <h2 class="text-2xl font-semibold mt-1">Nuestra mejor escapada</h2>
+                    <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                        Escribe aquí otra historia favorita, un viaje, una risa incontrolable o una cita que salió mejor de lo planeado.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <!-- CONTENIDO PESTAÑA 2: ANÉCDOTAS NO TAN BONITAS (LO SUPERADO) -->
+        <section id="sec-tormentas" class="hidden space-y-5 fade-in">
+            <div class="bg-stone-900 text-stone-100 rounded-3xl p-6 shadow-md">
+                <p class="text-xs uppercase tracking-widest text-rose-300">Lo que nos hizo fuertes</p>
+                <h2 class="text-2xl mt-1">No todo fue perfecto, y eso lo hace real</h2>
+                <p class="text-xs text-stone-400 mt-2">Toca cada tarjeta para ver lo que aprendimos juntos.</p>
+            </div>
+
+            <!-- TARJETA INTERACTIVA 1 -->
+            <div onclick="this.querySelector('.aprendizaje').classList.toggle('hidden')" class="bg-white rounded-3xl p-6 shadow-sm border border-stone-200/80 cursor-pointer transition hover:border-rose-300">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Prueba #1</span>
+                    <span class="text-xs text-stone-400">Toca para abrir ↓</span>
+                </div>
+                <h3 class="serif text-2xl font-semibold mt-3">Aquella discusión / día difícil</h3>
+                <p class="text-sm text-stone-600 mt-2">
+                    Cuenta con honestidad y cariño ese momento tenso, el malentendido o el día en que las cosas no salieron bien.
+                </p>
+                <div class="aprendizaje hidden mt-4 pt-4 border-t border-dashed border-stone-200 text-sm text-rose-700 bg-rose-50/50 p-3 rounded-xl">
+                    <strong>Lo que aprendí contigo:</strong> Escribe aquí por qué valió la pena hablarlo, pedir perdón o seguir adelante juntos.
+                </div>
+            </div>
+
+            <!-- TARJETA INTERACTIVA 2 -->
+            <div onclick="this.querySelector('.aprendizaje').classList.toggle('hidden')" class="bg-white rounded-3xl p-6 shadow-sm border border-stone-200/80 cursor-pointer transition hover:border-rose-300">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Prueba #2</span>
+                    <span class="text-xs text-stone-400">Toca para abrir ↓</span>
+                </div>
+                <h3 class="serif text-2xl font-semibold mt-3">El estrés y el cansancio</h3>
+                <p class="text-sm text-stone-600 mt-2">
+                    Describe alguna época donde estuvieron ocupados, cansados o pasando un mal momento personal.
+                </p>
+                <div class="aprendizaje hidden mt-4 pt-4 border-t border-dashed border-stone-200 text-sm text-rose-700 bg-rose-50/50 p-3 rounded-xl">
+                    <strong>Lo que aprendí contigo:</strong> Que incluso en los días grises, ser equipo contigo es mi lugar seguro.
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENIDO PESTAÑA 3: CARTA FINAL Y AÑO 3 -->
+        <section id="sec-carta" class="hidden fade-in">
+            <div class="bg-white rounded-3xl p-7 shadow-sm border border-stone-100 leading-relaxed space-y-4">
+                <span class="text-xs uppercase tracking-widest text-rose-500 font-semibold">Para ti, mi amor</span>
+                <h2 class="text-3xl font-semibold">Feliz segundo aniversario</h2>
+                <p class="text-sm text-stone-600">
+                    Escribe aquí tu carta principal. Habla de cómo ha cambiado tu vida en estos 24 meses, lo que admiras de ella y todo lo que sueñas construir en este tercer año que apenas comienza.
+                </p>
+                <p class="text-sm text-stone-600">
+                    Gracias por elegirme cada día, en las risas y en las tormentas.
+                </p>
+                <div class="pt-4 border-t border-stone-100">
+                    <p class="serif italic text-xl text-stone-800">Con todo mi amor, [Tu Nombre]</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function cambiarPestana(nombre) {
+            ['luz', 'tormentas', 'carta'].forEach(sec => {
+                document.getElementById('sec-' + sec).classList.add('hidden');
+                document.getElementById('btn-' + sec).classList.remove('tab-active');
+                document.getElementById('btn-' + sec).classList.add('text-stone-600');
+            });
+            document.getElementById('sec-' + nombre).classList.remove('hidden');
+            document.getElementById('btn-' + nombre).classList.add('tab-active');
+            document.getElementById('btn-' + nombre).classList.remove('text-stone-600');
+        }
+    </script>
+</body>
+</html>
